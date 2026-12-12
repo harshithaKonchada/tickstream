@@ -1,0 +1,35 @@
+# Secrets and local environment: never commit these
+.env
+.env.*
+!.env.example
+*.tfvars
+!*.tfvars.example
+*.pem
+*.key
+
+# Terraform (Phase 3)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Build output
+target/
+node_modules/
+dist/
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Changes Summary File
+changes-summary.md
+
+# Claude.md
+CLAUDE.md

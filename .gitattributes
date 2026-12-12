@@ -1,0 +1,4 @@
+# Store text files with LF line endings, so scripts work in Linux containers even if edited on Windows.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.jar binary
