@@ -4,8 +4,9 @@
 name: tickstream
 
 services:
-  # Single-node Kafka in KRaft mode: one process is both broker and controller,
-  # so there is no ZooKeeper. Production (Strimzi on AKS, Phase 4) uses 3 nodes.
+  # Local stand-in for Azure Event Hubs: single-node Kafka in KRaft mode (no ZooKeeper).
+  # In Azure, Event Hubs (managed by Microsoft) speaks the same Kafka protocol,
+  # so the services work against either one with no code changes.
   kafka:
     image: apache/kafka:4.4.0
     ports:
@@ -36,8 +37,8 @@ services:
       retries: 10
       start_period: 15s
 
-  # One-shot job: creates the topics, then exits. Plays the role that Strimzi's
-  # KafkaTopic resources will play on AKS (topics declared as code).
+  # One-shot job: creates the topics, then exits. In Azure, the matching
+  # event hubs (Kafka calls them topics) are created by Terraform instead.
   kafka-init:
     image: apache/kafka:4.4.0
     depends_on:
